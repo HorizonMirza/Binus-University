@@ -1,0 +1,388 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CatFin-R - Catering Finance Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">C</span>
+        <div>
+          <div class="brand-title">CatFin-R</div>
+          <div class="brand-subtitle">Catering Finance Report</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#stok">Stok</a>
+        <a href="#biaya">Biaya</a>
+        <a href="#laporan">Laporan</a>
+        <a href="#pengaturan">Pengaturan</a>
+      </nav>
+      <button class="cta">Masuk Sistem</button>
+    </header>
+
+    <section class="hero">
+      <div class="hero-text">
+        <div class="pill">Terintegrasi • Real-time • Minim Interaksi</div>
+        <h1>Kelola keuangan catering secara rapi, cepat, dan visual.</h1>
+        <p>
+          CatFin-R membantu bisnis catering skala kecil mengelola siklus stok, biaya operasional, hingga
+          laporan keuangan harian, mingguan, dan bulanan dalam satu dashboard yang ringan.
+        </p>
+        <div class="hero-actions">
+          <button class="cta">Mulai Hari Ini</button>
+          <button class="ghost">Lihat Demo Dashboard</button>
+        </div>
+        <div class="hero-metrics">
+          <div>
+            <div class="metric-title">Update Data</div>
+            <div class="metric-value">Real-time</div>
+          </div>
+          <div>
+            <div class="metric-title">Siklus Stok</div>
+            <div class="metric-value">Beli → Produksi → Jual</div>
+          </div>
+          <div>
+            <div class="metric-title">Laporan</div>
+            <div class="metric-value">Harian | Mingguan | Bulanan</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="card card-shadow">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Ringkasan Hari Ini</div>
+              <div class="card-sub">Kamis, 19 Maret 2026</div>
+            </div>
+            <span class="badge">Live</span>
+          </div>
+          <div class="card-grid">
+            <div class="mini-card green">
+              <div class="mini-label">Uang Masuk</div>
+              <div class="mini-value">Rp 6.240.000</div>
+              <div class="mini-foot">+12% dari kemarin</div>
+            </div>
+            <div class="mini-card red">
+              <div class="mini-label">Uang Keluar</div>
+              <div class="mini-value">Rp 2.870.000</div>
+              <div class="mini-foot">Bahan baku & operasional</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-label">Saldo Kas</div>
+              <div class="mini-value">Rp 3.370.000</div>
+              <div class="mini-foot">Tunai & bank</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-label">Invoice Aktif</div>
+              <div class="mini-value">18</div>
+              <div class="mini-foot">7 belum dibayar</div>
+            </div>
+          </div>
+          <div class="chart">
+            <div class="chart-header">
+              <span>Arus Kas 7 Hari Terakhir</span>
+              <span class="chart-pill">Harian</span>
+            </div>
+            <div class="chart-body">
+              <div class="bar" style="height: 60%"></div>
+              <div class="bar" style="height: 75%"></div>
+              <div class="bar" style="height: 45%"></div>
+              <div class="bar" style="height: 82%"></div>
+              <div class="bar" style="height: 58%"></div>
+              <div class="bar" style="height: 66%"></div>
+              <div class="bar" style="height: 70%"></div>
+            </div>
+            <div class="chart-legend">
+              <span class="dot green"></span> Uang Masuk
+              <span class="dot red"></span> Uang Keluar
+            </div>
+          </div>
+        </div>
+        <div class="floating">
+          <div>
+            <div class="floating-title">Notifikasi Stok</div>
+            <div class="floating-text">Bahan ayam tinggal 5 kg • Segera restock</div>
+          </div>
+          <button class="ghost">Lihat</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section">
+      <div class="section-header">
+        <h2>Dashboard Beranda</h2>
+        <p>Ringkasan utama sistem untuk memantau operasional dan keuangan secara visual.</p>
+      </div>
+      <div class="dashboard-grid">
+        <div class="info-card">
+          <div class="info-title">Pintasan Cepat</div>
+          <div class="chip-grid">
+            <span>Tambah Pihak</span>
+            <span>Faktur Penjualan</span>
+            <span>Uang Masuk</span>
+            <span>Uang Keluar</span>
+            <span>Pembelian</span>
+            <span>Tambah Produk</span>
+            <span>Pengeluaran</span>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-title">Status Operasional</div>
+          <ul class="status-list">
+            <li>Produksi hari ini: 280 porsi</li>
+            <li>Order aktif: 12 event</li>
+            <li>Invoice jatuh tempo: 7</li>
+            <li>Notifikasi stok kritis: 3</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="info-title">Distribusi Pendapatan</div>
+          <div class="progress">
+            <div class="progress-bar" style="width: 64%"></div>
+          </div>
+          <div class="progress-label">Catering harian 64% • Paket event 36%</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stok" class="section section-alt">
+      <div class="section-header">
+        <h2>Manajemen Stok Produk & Bahan</h2>
+        <p>Kontrol stok dari pembelian bahan, proses produksi, hingga produk jadi siap jual.</p>
+      </div>
+      <div class="stok-grid">
+        <div class="stok-card">
+          <div class="stok-title">Produk Catering</div>
+          <div class="stok-item">
+            <span>Nasi Box Premium</span>
+            <span class="tag">120 porsi</span>
+          </div>
+          <div class="stok-item">
+            <span>Snack Box</span>
+            <span class="tag">86 porsi</span>
+          </div>
+          <div class="stok-item">
+            <span>Buffet Corporate</span>
+            <span class="tag">4 paket</span>
+          </div>
+          <div class="stok-note">Harga jual otomatis terhubung ke laporan pemasukan.</div>
+        </div>
+        <div class="stok-card">
+          <div class="stok-title">Bahan Baku</div>
+          <div class="stok-item">
+            <span>Beras</span>
+            <span class="tag warn">12 kg</span>
+          </div>
+          <div class="stok-item">
+            <span>Ayam Fillet</span>
+            <span class="tag danger">5 kg</span>
+          </div>
+          <div class="stok-item">
+            <span>Sayuran Segar</span>
+            <span class="tag">18 kg</span>
+          </div>
+          <div class="stok-note">Indikator visual dan notifikasi saat stok kritis.</div>
+        </div>
+        <div class="stok-card highlight">
+          <div class="stok-title">Konversi Operasional</div>
+          <p>
+            Setiap aktivitas pembelian, produksi, dan penjualan otomatis menghasilkan data keuangan serta
+            invoice, sehingga arus kas selalu sinkron.
+          </p>
+          <button class="ghost">Lihat Siklus Stok</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="biaya" class="section">
+      <div class="section-header">
+        <h2>Pencatatan Biaya Operasional</h2>
+        <p>Kategori biaya tersusun rapi untuk membantu perhitungan laba dan evaluasi harian.</p>
+      </div>
+      <div class="biaya-grid">
+        <div class="biaya-card">
+          <div class="biaya-title">Kategori Utama</div>
+          <ul>
+            <li>Produksi & bahan baku</li>
+            <li>Distribusi & pengantaran</li>
+            <li>SDM & honor tenaga kerja</li>
+            <li>Operasional dapur</li>
+          </ul>
+        </div>
+        <div class="biaya-card">
+          <div class="biaya-title">Pengeluaran Minggu Ini</div>
+          <div class="biaya-row">
+            <span>Gas & listrik</span>
+            <span>Rp 850.000</span>
+          </div>
+          <div class="biaya-row">
+            <span>Transportasi</span>
+            <span>Rp 540.000</span>
+          </div>
+          <div class="biaya-row">
+            <span>Tenaga harian</span>
+            <span>Rp 1.120.000</span>
+          </div>
+          <div class="biaya-row">
+            <span>Packaging</span>
+            <span>Rp 420.000</span>
+          </div>
+        </div>
+        <div class="biaya-card">
+          <div class="biaya-title">Analisis Laba</div>
+          <div class="biaya-kpi">
+            <span>Laba Bersih Estimasi</span>
+            <strong>Rp 8.720.000</strong>
+          </div>
+          <div class="biaya-kpi">
+            <span>Margin Operasional</span>
+            <strong>32%</strong>
+          </div>
+          <div class="biaya-kpi">
+            <span>Biaya terbesar</span>
+            <strong>Tenaga kerja</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="laporan" class="section section-alt">
+      <div class="section-header">
+        <h2>Laporan Keuangan Periodik</h2>
+        <p>Filter laporan harian, mingguan, dan bulanan untuk pengambilan keputusan cepat.</p>
+      </div>
+      <div class="laporan">
+        <div class="laporan-tabs">
+          <button class="tab active">Harian</button>
+          <button class="tab">Mingguan</button>
+          <button class="tab">Bulanan</button>
+        </div>
+        <div class="laporan-content">
+          <div class="laporan-card">
+            <div class="laporan-title">Ringkasan Hari Ini</div>
+            <div class="laporan-row">
+              <span>Pemasukan</span>
+              <span class="up">Rp 6.240.000</span>
+            </div>
+            <div class="laporan-row">
+              <span>Pengeluaran</span>
+              <span class="down">Rp 2.870.000</span>
+            </div>
+            <div class="laporan-row">
+              <span>Saldo Akhir</span>
+              <span>Rp 3.370.000</span>
+            </div>
+          </div>
+          <div class="laporan-card">
+            <div class="laporan-title">Piutang & Invoice</div>
+            <div class="laporan-row">
+              <span>Invoice jatuh tempo</span>
+              <span>7</span>
+            </div>
+            <div class="laporan-row">
+              <span>Total piutang</span>
+              <span>Rp 9.800.000</span>
+            </div>
+            <div class="laporan-row">
+              <span>Invoice lunas</span>
+              <span>11</span>
+            </div>
+          </div>
+          <div class="laporan-card">
+            <div class="laporan-title">Grafik Tren</div>
+            <div class="trend">
+              <div class="trend-line"></div>
+              <div class="trend-line alt"></div>
+            </div>
+            <div class="trend-label">Tren pemasukan naik 12% minggu ini.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pengaturan" class="section">
+      <div class="section-header">
+        <h2>Pengaturan & Akun</h2>
+        <p>Kelola akun, data bisnis, dan akses laporan dengan kontrol penuh.</p>
+      </div>
+      <div class="settings-grid">
+        <div class="settings-card">
+          <div class="settings-title">Informasi Bisnis</div>
+          <div class="settings-item">
+            <span>Nama Usaha</span>
+            <span class="link">CatFin Kitchen</span>
+          </div>
+          <div class="settings-item">
+            <span>Nomor Kontak</span>
+            <span class="link">+62 812 0000 1122</span>
+          </div>
+          <div class="settings-item">
+            <span>Email Bisnis</span>
+            <span class="link">hello@catfin.id</span>
+          </div>
+          <div class="settings-item">
+            <span>Alamat</span>
+            <span class="link">Jl. Merdeka No. 12</span>
+          </div>
+        </div>
+        <div class="settings-card">
+          <div class="settings-title">Akun & Akses</div>
+          <div class="settings-item">
+            <span>Admin Utama</span>
+            <span class="link">Dita (Owner)</span>
+          </div>
+          <div class="settings-item">
+            <span>Tim Operasional</span>
+            <span class="link">3 anggota</span>
+          </div>
+          <div class="settings-item">
+            <span>Rekening Bank</span>
+            <span class="link">BCA - 1234 567 890</span>
+          </div>
+          <div class="settings-item">
+            <span>Integrasi Invoice</span>
+            <span class="link">Aktif</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="cta-card">
+        <div>
+          <h2>Siap menjalankan operasional catering dengan data yang jelas?</h2>
+          <p>CatFin-R membantu Anda fokus ke produksi dan pelayanan, sementara keuangan rapi otomatis.</p>
+        </div>
+        <button class="cta">Jadwalkan Demo</button>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div>CatFin-R © 2026 • Sistem keuangan catering terintegrasi</div>
+    <div class="footer-links">
+      <span>Kebijakan</span>
+      <span>Dokumentasi</span>
+      <span>Support</span>
+    </div>
+  </footer>
+
+  <nav class="mobile-nav">
+    <button class="active">Beranda</button>
+    <button>Transaksi</button>
+    <button class="fab">+</button>
+    <button>Inventaris</button>
+    <button>Lainnya</button>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>
