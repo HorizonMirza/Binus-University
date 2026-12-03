@@ -1,0 +1,162 @@
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
+struct Node{
+    char name[21];
+    int score;
+    Node *next;
+    Node *prev;
+};
+Node *head;
+Node *tail;
+
+Node *createNewNode(int score, char name[]){
+    Node *newNode = (Node*)malloc(sizeof(Node));
+    strcpy(newNode->name, name);
+    newNode->score = score;
+    newNode->next = NULL;
+    newNode->prev = NULL;
+    return newNode;
+}
+
+void pushHead(int score, char name[]){
+    if(head == NULL){
+        head = createNewNode(score, name);
+        tail = head;
+    }
+    else{
+        Node *newNode = createNewNode(score, name);
+        newNode->next = head;
+        head->prev = newNode;
+        head = newNode;
+    }
+}
+
+void pushTail(int score, char name[]){
+    if(head == NULL){
+        head = createNewNode(score, name);
+        tail = head;
+    }
+    else{
+        Node *newNode = createNewNode(score, name);
+        tail->next = newNode;
+        newNode->prev = tail;
+        tail = newNode;
+    }
+}
+
+void popHead(){
+    if(head == NULL) return;
+    if(head == tail){
+        free(head);
+        head = NULL;
+        tail = NULL;
+        return;
+    }
+    Node *temp = head;
+    head = head->next;
+    head->prev = NULL;
+    free(temp);
+}
+
+void popTail(){
+    if(head == NULL) return;
+    if(head->next == NULL){
+        popHead();
+        return;
+    }
+    Node *temp = tail;
+    tail = tail->prev;
+    tail->next = NULL;
+    free(temp);
+}
+
+void view(){
+    Node *curr = head;
+    while(curr != NULL){
+        printf("%d %s -> ", curr->score, curr->name);
+        curr = curr->next;
+    }
+}
+
+void pushMid(int score, char name[], char search[]){
+	if(head == NULL){
+		head = createNewNode(score, name);
+		tail = head;
+	} else{
+		Node *newNode = createNewNode(score, name);
+		if(strcmp(tail->name, search) == 0){
+			pushTail(score, name);
+			return;
+		}
+		Node *curr = head;
+		while(curr != NULL && strcmp(curr->name, search) != 0){
+			curr = curr->next;
+		}
+		if(curr == NULL) return;
+		newNode->next = curr->next;
+		newNode->prev = curr;
+		(curr->next)->prev = newNode;
+		curr->next = newNode;
+	}
+}
+
+void popMid(char name[]){
+	if(head == NULL) return;
+	if(strcmp(head->name, name) == 0){
+		popHead();
+		return;
+	}
+	if(strcmp(tail->name, name) == 0){
+		popTail();
+		return;
+	}
+	Node *curr = head;
+	while(curr != NULL && strcmp(curr->name, name) != 0){
+		curr = curr->next;
+	}
+	if(curr == NULL) return;
+	(curr->prev)->next = curr->next;
+	(curr->next)->prev = curr->prev;
+	free(curr);
+}
+
+
+
+int main(){
+    head = NULL;
+    tail = NULL;
+
+	printf("Menambahkan node di awal:\n");
+	pushHead(100, "Budi");   // Budi(100)
+	pushHead(90, "Tono");    // Tono(90) <-> Budi(100)
+	pushHead(100, "Toni");   // Toni(100) <-> Tono(90) <-> Budi(100)
+	view();
+	puts("\n");
+
+	printf("Menambahkan node di akhir:\n");
+	pushTail(1000, "Natania"); // Toni(100) <-> Tono(90) <-> Budi(100) <-> Natania(1000)
+	view();
+	puts("\n");
+
+	printf("Menyisipkan node setelah Toni:\n");
+	pushMid(80, "Tini", "Toni");  // Toni(100) <-> Tini(80) <-> Tono(90) <-> Budi(100) <-> Natania(1000)
+	view();
+	puts("\n");
+
+	printf("Menghapus node dengan nama 'Tono':\n");
+	popMid("Tono");  // Toni(100) <-> Tini(80) <-> Budi(100) <-> Natania(1000) 
+	puts("\n");
+
+	printf("Menghapus node di awal (head):\n");
+	popHead(); // Tini(80) <-> Budi(100) <-> Natania(1000)
+	view();
+	puts("\n");
+
+	printf("Menghapus node di akhir (tail):\n");
+	popTail(); //  Tini(80) <-> Budi(100)
+	view();
+	puts("\n");
+    return 0;
+}

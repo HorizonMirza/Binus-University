@@ -1,0 +1,60 @@
+BEGIN
+    // Deklarasi variabel
+    DECLARE Integer nilai[60], gradeA, gradeAmin, gradeBplus, gradeB, gradeBmin, gradeC, gradeD, gradeE
+
+    // Inisiasi variabel grade ke 0
+    SET gradeA = 0, gradeAmin = 0, gradeBplus = 0, gradeB = 0, gradeBmin = 0, gradeC = 0, gradeD = 0, gradeE = 0
+
+    // Input nilai untuk 60 mahasiswa kelas LL01
+    FOR i = 1 TO 60
+        DISPLAY "Input nilai ke-", i
+        INPUT nilai[i]
+    END FOR
+
+    // Simpan nilai yang dimasukan ke dalam file
+    OPEN FILE "nilai.dat" FOR writing
+    FOR i = 1 TO 60
+        WRITE nilai[i] TO FILE "nilai.dat"
+    END FOR
+    CLOSE FILE
+
+    // Buka file nilai.dat di disk
+    OPEN FILE "nilai.dat" FOR reading
+
+    // Baca nilai dari file dan kategorikan
+    FOR i = 1 TO 60
+        READ FILE "nilai.dat" INTO nilai[i]
+
+        // kategorikan nilai
+        IF nilai[i] >= 90 AND nilai[i] <= 100 THEN
+            SET gradeA = gradeA + 1
+        ELSE IF nilai[i] >= 85 AND nilai[i] <= 89 THEN
+            SET gradeAmin = gradeAmin + 1
+        ELSE IF nilai[i] >= 80 AND nilai[i] <= 84 THEN
+            SET gradeBplus = gradeBplus + 1
+        ELSE IF nilai[i] >= 75 AND nilai[i] <= 79 THEN
+            SET gradeB = gradeB + 1
+        ELSE IF nilai[i] >= 70 AND nilai[i] <= 74 THEN
+            SET gradeBmin = gradeBmin + 1
+        ELSE IF nilai[i] >= 65 AND nilai[i] <= 69 THEN
+            SET gradeC = gradeC + 1
+        ELSE IF nilai[i] >= 40 AND nilai[i] <= 64 THEN
+            SET gradeD = gradeD + 1
+        ELSE
+            SET gradeE = gradeE + 1
+        END IF
+    END FOR
+
+    // Tutup file
+    CLOSE FILE
+
+    // Tampilan total mahasiswa dalam setiap kategori
+    DISPLAY "Jumlah mahasiswa yang mendapatkan grade A: ", gradeA
+    DISPLAY "Jumlah mahasiswa yang mendapatkan grade A-: ", gradeAmin
+    DISPLAY "Jumlah mahasiswa yang mendapatkan grade B+: ", gradeBplus
+    DISPLAY "Jumlah mahasiswa yang mendapatkan grade B: ", gradeB
+    DISPLAY "Jumlah mahasiswa yang mendapatkan grade B-: ", gradeBmin
+    DISPLAY "Jumlah mahasiswa yang mendapatkan grade C: ", gradeC
+    DISPLAY "Jumlah mahasiswa yang mendapatkan grade D: ", gradeD
+    DISPLAY "Jumlah mahasiswa yang mendapatkan gradee E: ", gradeE
+END

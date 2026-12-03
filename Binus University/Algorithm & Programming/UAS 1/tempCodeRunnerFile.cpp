@@ -1,0 +1,2 @@
+
+    fscanf(fp, "%d ", &num);
